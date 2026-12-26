@@ -1,6 +1,8 @@
 package pentomino;
 
+import java.util.ArrayList;
 import java.util.HashSet;
+import java.util.List;
 import java.util.Set;
 
 public class PentominoSolver {
@@ -22,7 +24,7 @@ public class PentominoSolver {
     private final PieceVariations[] pieceVariations = new PieceVariations[PIECES.length];
     private final boolean[] used = new boolean[PIECES.length];
     private final Set<String> registeredBoards = new HashSet<>();
-    private int solutionCount = 0;
+    private final List<String> solutions = new ArrayList<>();
 
     private PentominoSolver() {
         for (int i = 0; i < PIECES.length; i++) {
@@ -30,10 +32,10 @@ public class PentominoSolver {
         }
     }
 
-    public static int solve() {
+    public static List<String> solve() {
         PentominoSolver solver = new PentominoSolver();
         solver.search(0);
-        return solver.solutionCount;
+        return solver.solutions;
     }
 
     private void search(int depth) {
@@ -80,10 +82,10 @@ public class PentominoSolver {
         registeredBoards.add(board.toBoardString(true, false));
         registeredBoards.add(board.toBoardString(false, true));
         registeredBoards.add(board.toBoardString(true, true));
-        solutionCount++;
+        // 表示用には反転前の盤面だけを発見順に保存する。
+        solutions.add(current);
 
-        PentominoDisplay.printSolution(solutionCount, board.copyCells());
+        PentominoDisplay.printSolution(solutions.size(), board.copyCells());
     }
 
 }
- 
